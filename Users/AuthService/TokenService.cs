@@ -16,10 +16,10 @@ public class TokenService
         _jwtConfig = configuration.GetSection("Jwt").Get<JWTconfig>()!;
     }
 
-    public object GenerateToken(User user)
+    public string GenerateToken(User user)
     {
         var key = Encoding.ASCII.GetBytes(_jwtConfig.Secret);
-            
+        
         var tokenDescriptor = new SecurityTokenDescriptor()
         {
             Subject = new ClaimsIdentity(new Claim[]
@@ -36,9 +36,7 @@ public class TokenService
         var token = tokenHandler.CreateToken(tokenDescriptor);
         var tokenString = tokenHandler.WriteToken(token);
 
-        return new
-        {
-            token = tokenString,
-        };
+        return tokenString; // retorna só a string do token
     }
+
 }

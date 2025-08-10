@@ -4,6 +4,7 @@ using barber_saas.Users.DAL;
 using barber_saas.Users.DTOS;
 using barber_saas.Users.Entities;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace barber_saas.Users.UseCases;
@@ -11,11 +12,13 @@ namespace barber_saas.Users.UseCases;
 public class RegisterUserUseCase
 {
     private readonly UserDAL _userDal;
+    private readonly IPasswordHasher<User> _passwordHasher;
     private readonly IMapper _mapper;
 
-    public RegisterUserUseCase(UserDAL userDal, IMapper mapper)
+    public RegisterUserUseCase(UserDAL userDal, IPasswordHasher<User> passwordHasher, IMapper mapper)
     {
         _userDal = userDal;
+        _passwordHasher = passwordHasher;
         _mapper = mapper;
     }
 
@@ -26,6 +29,7 @@ public class RegisterUserUseCase
             throw new InvalidOperationException("Email já está em uso.");
 
         var user = _mapper.Map<User>(registerDto);
+        user.hashPassword = _passwordHasher.HashPassword(user, registerDto.Password);
         await _userDal.CreateUser(user);
         return user;
     }

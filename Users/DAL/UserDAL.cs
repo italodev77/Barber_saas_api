@@ -18,10 +18,17 @@ public class UserDAL
     {
         return await _dbContext.User.ToListAsync();
     }
+    
+    public Task<User?> GetByEmailAsync(string email)
+    {
+        return _dbContext.User.FirstOrDefaultAsync(u => u.email == email);
+    }
     public Task<bool> EmailExistsAsync(string email)
     {
         return _dbContext.User.AnyAsync(u => u.email == email);
     }
+    
+    
     public async Task<User> CreateUser(User user)
     {
         _dbContext.User.Add(user);

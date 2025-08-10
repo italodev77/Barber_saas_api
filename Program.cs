@@ -2,7 +2,9 @@ using System.Text;
 using barber_saas.Config.Mapper;
 using barber_saas.Data;
 using barber_saas.Users.Auth;
+using barber_saas.Users.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -13,6 +15,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApiDbContext>(options =>
     options.UseNpgsql(connectionString));
 builder.Services.AddAutoMapper(typeof(UserProfile));
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 
 builder.Services.AddScoped<TokenService>();

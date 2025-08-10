@@ -40,7 +40,6 @@
       <Folder Include="Haircuts\Repository\" />
       <Folder Include="Haircuts\UseCases\" />
       <Folder Include="Haircuts\ValueObjects\" />
-      <Folder Include="Users\Controllers\" />
       <Folder Include="Users\Mappers\" />
       <Folder Include="Users\ValueObjects\" />
     </ItemGroup>
