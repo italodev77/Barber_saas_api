@@ -33,6 +33,7 @@
       <Folder Include="BarberServices\Repository\" />
       <Folder Include="BarberServices\UseCases\" />
       <Folder Include="BarberServices\ValueObjects\" />
+      <Folder Include="Config\Mapper\" />
       <Folder Include="Haircuts\Controllers\" />
       <Folder Include="Haircuts\DTOS\" />
       <Folder Include="Haircuts\Entities\" />
@@ -40,7 +41,6 @@
       <Folder Include="Haircuts\Repository\" />
       <Folder Include="Haircuts\UseCases\" />
       <Folder Include="Haircuts\ValueObjects\" />
-      <Folder Include="Users\Mappers\" />
       <Folder Include="Users\ValueObjects\" />
     </ItemGroup>
 

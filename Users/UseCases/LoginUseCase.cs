@@ -9,10 +9,10 @@ namespace barber_saas.Users.UseCases;
 public class LoginUseCase
 {
     private readonly UserDAL _userDal;
-    private readonly PasswordHasher<User> _passwordHasher;
+    private readonly IPasswordHasher<User> _passwordHasher;
     private readonly TokenService _tokenService;
     
-    public LoginUseCase(UserDAL userDal, PasswordHasher<User> passwordHasher, TokenService tokenService)
+    public LoginUseCase(UserDAL userDal, IPasswordHasher<User> passwordHasher, TokenService tokenService)
     {
         _userDal = userDal;
         _passwordHasher = passwordHasher;
@@ -29,8 +29,6 @@ public class LoginUseCase
         if (result == PasswordVerificationResult.Failed)
             throw new InvalidOperationException("Senha incorreta.");
 
-        var token = _tokenService.GenerateToken(user);
-
-        return token; // retorna o token JWT como string
+        return _tokenService.GenerateToken(user);
     }
 }

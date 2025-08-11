@@ -22,7 +22,7 @@ public class RegisterUserUseCase
         _mapper = mapper;
     }
 
-    public async Task<User> Execute(RegisterDTO registerDto)
+    public async Task<UserResponseDTO> Execute(RegisterDTO registerDto)
     {
         bool emailExists = await _userDal.EmailExistsAsync(registerDto.Email);
         if (emailExists)
@@ -30,8 +30,11 @@ public class RegisterUserUseCase
 
         var user = _mapper.Map<User>(registerDto);
         user.hashPassword = _passwordHasher.HashPassword(user, registerDto.Password);
+
         await _userDal.CreateUser(user);
-        return user;
+
+        return _mapper.Map<UserResponseDTO>(user);
     }
 }
+
 

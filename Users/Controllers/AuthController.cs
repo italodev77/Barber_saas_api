@@ -30,7 +30,7 @@ public class AuthController: ControllerBase
         try
         {
             var token = await _loginUseCase.Execute(loginDto);
-            return Ok(new { token }); // retorna { "token": "jwt.aqui" }
+            return Ok(new { token }); 
         }
         catch (InvalidOperationException ex)
         {
