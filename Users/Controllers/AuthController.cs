@@ -17,29 +17,29 @@ public class AuthController: ControllerBase
         _loginUseCase = loginUseCase;
     }
 
-    [HttpPost("Register")]
+    [HttpPost("register")]
+    [ProducesResponseType(typeof(UserResponseDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> RegisterUser([FromBody] RegisterDTO registerDto)
     {
-        var newUser =  await _registerUserUseCase.Execute(registerDto);
-        return Ok(newUser);
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var userResponse = await _registerUserUseCase.Execute(registerDto);
+        return Ok(userResponse);
     }
-    
+
     [HttpPost("login")]
+    [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Login([FromBody] LoginDTO loginDto)
     {
-        try
-        {
-            var token = await _loginUseCase.Execute(loginDto);
-            return Ok(new { token }); 
-        }
-        catch (InvalidOperationException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
-        catch (Exception)
-        {
-            return StatusCode(500, new { message = "Erro interno." });
-        }
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var token = await _loginUseCase.Execute(loginDto);
+        return Ok(new { token });
     }
+
     
 }
